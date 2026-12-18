@@ -1,0 +1,20 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+*.local
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Redundant root audio source copies (web-served MP3 masters live in public/audio/)
+*.mp3.mpeg

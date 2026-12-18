@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /critterpurush
+
+Sitemap: /sitemap.xml

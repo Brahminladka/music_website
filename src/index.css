@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+/*
+ * STRICT LOGO-ONLY MONOCHROME SYSTEM
+ * Derived exclusively from Waveform Production logo editions:
+ * - Pitch Black:   #000000
+ * - Obsidian:      #0A0A0A
+ * - Charcoal:      #141414
+ * - Graphite:      #1F1F1F
+ * - Border Dark:   #2B2B2B
+ * - Slate:         #737373
+ * - Ash:           #A3A3A3
+ * - Studio Silver: #E3E3E3 (LOGOS.pdf Page 2)
+ * - Off-White:     #F7F7F7
+ * - Pure White:    #FFFFFF (LOGOS.pdf Page 1)
+ */
+
+@theme {
+  --font-headline: "Manrope", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+:root {
+  color-scheme: light;
+  --wf-bg: #E3E3E3;
+  --wf-bg-deep: #FFFFFF;
+  --wf-surface: #FFFFFF;
+  --wf-surface-elevated: #F5F5F5;
+  --wf-border: #C4C4C4;
+  --wf-border-strong: #0A0A0A;
+  --wf-ink: #0A0A0A;
+  --wf-ink-muted: #525252;
+  --wf-ink-subtle: #737373;
+  --wf-cta-bg: #0A0A0A;
+  --wf-cta-ink: #FFFFFF;
+  --wf-contrast-bg: #0A0A0A;
+  --wf-contrast-ink: #F7F7F7;
+  --wf-contrast-muted: #A3A3A3;
+  --wf-contrast-border: #2B2B2B;
+  --wf-grid-line: rgba(10, 10, 10, 0.08);
+}
+
+html.dark {
+  color-scheme: dark;
+  --wf-bg: #0A0A0A;
+  --wf-bg-deep: #000000;
+  --wf-surface: #141414;
+  --wf-surface-elevated: #1C1C1C;
+  --wf-border: #2B2B2B;
+  --wf-border-strong: #FFFFFF;
+  --wf-ink: #F7F7F7;
+  --wf-ink-muted: #A3A3A3;
+  --wf-ink-subtle: #737373;
+  --wf-cta-bg: #FFFFFF;
+  --wf-cta-ink: #0A0A0A;
+  --wf-contrast-bg: #E3E3E3;
+  --wf-contrast-ink: #0A0A0A;
+  --wf-contrast-muted: #525252;
+  --wf-contrast-border: #B8B8B8;
+  --wf-grid-line: rgba(255, 255, 255, 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--wf-bg);
+  color: var(--wf-ink);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+/* Monochrome Architectural Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--wf-bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--wf-border);
+  border: 1px solid var(--wf-bg-deep);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--wf-ink-subtle);
+}
+
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, var(--wf-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--wf-grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@keyframes pulse-arc {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.018);
+  }
+}
+
+.arc-pulse {
+  transform-origin: center;
+  animation: pulse-arc 5.5s ease-in-out infinite;
+}
+
+@keyframes logo-bar-idle {
+  0%, 100% {
+    transform: scaleY(0.82);
+    opacity: 0.82;
+  }
+  50% {
+    transform: scaleY(1.06);
+    opacity: 1;
+  }
+}
+
+.logo-bar-idle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logo-bar-idle 3.2s ease-in-out infinite;
+}
+
+@keyframes logo-bar-hover-play {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1.22);
+  }
+}
+
+.logo-bar-hover-play {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logo-bar-hover-play 0.65s ease-in-out infinite;
+}
+
+@keyframes arc-ripple {
+  0%, 100% {
+    opacity: 0.38;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateX(2px);
+  }
+}
+
+.logo-arc-idle {
+  animation: arc-ripple 3.6s ease-in-out infinite;
+}
+
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-animate {
+  transform-origin: center;
+  animation: eq-bar 0.72s ease-in-out infinite;
+}
+
+/* Crisp architectural section stability with hover/motion micro-interactions */
+.wf-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.wf-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-pulse,
+  .logo-bar-idle,
+  .logo-arc-idle,
+  .eq-animate {
+    animation: none !important;
+  }
+  .wf-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
