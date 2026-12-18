@@ -17,6 +17,7 @@ interface HomePageProps {
   readonly durations: Record<string, number>;
   readonly spectrum: readonly number[];
   readonly onToggleTrack: (track: ReleaseTrack) => void;
+  readonly onStopPlayback: () => void;
 }
 
 export function HomePage({
@@ -26,6 +27,7 @@ export function HomePage({
   durations,
   spectrum,
   onToggleTrack,
+  onStopPlayback,
 }: HomePageProps) {
   const { content } = useStudioContent();
 
@@ -55,7 +57,11 @@ export function HomePage({
         activeTrackTitle={activeTrack?.title}
         spectrum={spectrum}
         onToggleFeaturedSong={() => {
-          if (heroTrack) onToggleTrack(heroTrack);
+          if (isPlaying) {
+            onStopPlayback();
+          } else if (heroTrack) {
+            onToggleTrack(heroTrack);
+          }
         }}
       />
 

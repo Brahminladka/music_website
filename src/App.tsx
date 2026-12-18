@@ -53,6 +53,7 @@ function AppShell() {
                   durations={durations}
                   spectrum={spectrum}
                   onToggleTrack={toggleTrack}
+                  onStopPlayback={stopCompletely}
                 />
               }
             />
